@@ -1,0 +1,22 @@
+{
+  "project": "Projet de démonstration",
+  "rule": "median",
+  "participants": [
+    "Alice",
+    "Bob",
+    "Charlie"
+  ],
+  "stories": [
+    {
+      "id": "US-01",
+      "title": "Créer un compte utilisateur",
+      "estimate": 5
+    },
+    {
+      "id": "US-02",
+      "title": "Consulter mon tableau de bord",
+      "estimate": 8
+    }
+  ],
+  "history": []
+}

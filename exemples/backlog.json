@@ -1,0 +1,20 @@
+{
+  "project": "Projet de démonstration",
+  "stories": [
+    {
+      "id": "US-01",
+      "title": "Créer un compte utilisateur",
+      "description": "En tant qu'utilisateur, je peux créer un compte."
+    },
+    {
+      "id": "US-02",
+      "title": "Consulter mon tableau de bord",
+      "description": "En tant qu'utilisateur, je peux consulter mes informations."
+    },
+    {
+      "id": "US-03",
+      "title": "Exporter un rapport",
+      "description": "En tant que gestionnaire, je peux exporter un rapport."
+    }
+  ]
+}
