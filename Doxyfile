@@ -1,0 +1,40 @@
+# Configuration Doxygen du projet Planning Poker B1-4.
+PROJECT_NAME           = "Planning Poker B1-4"
+PROJECT_BRIEF          = "Documentation technique de l'application Python et Streamlit"
+OUTPUT_DIRECTORY       = build/doxygen
+OUTPUT_LANGUAGE        = French
+OPTIMIZE_OUTPUT_FOR_C  = NO
+OPTIMIZE_OUTPUT_JAVA   = NO
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+HIDE_UNDOC_MEMBERS     = NO
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = NO
+WARN_AS_ERROR          = NO
+
+INPUT                  = app.py src/planning_poker rules.py
+FILE_PATTERNS          = *.py
+RECURSIVE              = YES
+EXCLUDE                = tests
+EXCLUDE_PATTERNS       = */__pycache__/* */.venv/*
+
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+REFERENCES_RELATION    = YES
+REFERENCED_BY_RELATION = YES
+
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+GENERATE_LATEX         = NO
+GENERATE_MAN           = NO
+GENERATE_RTF           = NO
+GENERATE_XML           = NO
+
+HAVE_DOT               = YES
+CALL_GRAPH             = YES
+CALLER_GRAPH           = YES
+DOT_IMAGE_FORMAT       = svg
+INTERACTIVE_SVG        = YES
+QUIET                  = NO
+JAVADOC_AUTOBRIEF       = YES

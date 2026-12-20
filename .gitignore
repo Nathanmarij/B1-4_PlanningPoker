@@ -1,1 +1,2 @@
 __pycache__/\n.pytest_cache/\n.venv/\n*.py[cod]\n.streamlit/\n
+build/

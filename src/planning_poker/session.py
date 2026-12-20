@@ -1,11 +1,25 @@
-"""Opérations simples sur une session d'estimation."""
+"""!
+@file session.py
+@brief Opérations métier sur une session de Planning Poker.
 
+Le module initialise les sessions, enregistre les votes, révèle les résultats,
+gère les revotes et permet de passer à la User Story suivante.
+"""
 from datetime import datetime, timezone
 from copy import deepcopy
 from .rules import evaluate_votes
 
 
 def new_session(backlog, participants, rule):
+    """!
+    Crée et initialise une nouvelle session de Planning Poker.
+    
+    @param backlog Backlog normalisé contenant le projet et les User Stories.
+    @param participants Liste des noms des participants.
+    @param rule Règle de validation : strict ou median.
+    @return Dictionnaire contenant l’état initial de la session.
+    @throws ValueError Si moins de deux participants sont fournis, si leurs noms ne sont pas uniques ou si la règle est inconnue.
+    """
     names = [name.strip() for name in participants if name.strip()]
     if len(names) < 2:
         raise ValueError("Il faut au moins deux participants.")
@@ -22,6 +36,15 @@ def new_session(backlog, participants, rule):
 
 
 def submit_vote(session, participant, vote):
+    """!
+    Enregistre le vote d’un participant pour le tour courant.
+    
+    @param session Session à mettre à jour.
+    @param participant Nom du participant qui vote.
+    @param vote Estimation entière positive ou chaîne coffee.
+    @return None.
+    @throws ValueError Si les votes sont révélés, si le participant est inconnu, a déjà voté ou fournit une carte invalide.
+    """
     if session["revealed"]:
         raise ValueError("Les votes sont déjà révélés.")
     if participant not in session["participants"]:
@@ -34,6 +57,13 @@ def submit_vote(session, participant, vote):
 
 
 def reveal_votes(session):
+    """!
+    Révèle les votes et calcule le résultat du tour courant.
+    
+    @param session Session dans laquelle tous les participants ont voté.
+    @return Couple (statut, estimation) renvoyé par evaluate_votes.
+    @throws ValueError Si tous les participants n’ont pas encore voté ou si les données de vote ne permettent pas l’évaluation.
+    """
     if len(session["votes"]) != len(session["participants"]):
         raise ValueError("Tous les participants doivent voter avant la révélation.")
     session["revealed"] = True
@@ -49,6 +79,13 @@ def reveal_votes(session):
 
 
 def start_revote(session):
+    """!
+    Prépare un nouveau tour de vote après la révélation.
+    
+    @param session Session à réinitialiser pour le tour suivant.
+    @return None.
+    @throws ValueError Si les votes du tour précédent n’ont pas été révélés.
+    """
     if not session["revealed"]:
         raise ValueError("Il faut révéler les votes avant de recommencer.")
     session["round_number"] += 1
@@ -57,6 +94,13 @@ def start_revote(session):
 
 
 def next_story(session):
+    """!
+    Passe à la prochaine User Story du backlog.
+    
+    @param session Session dont l’estimation courante doit être validée.
+    @return True si la session avance vers une autre User Story, False si aucune User Story suivante n’existe.
+    @throws ValueError Si l’estimation courante n’est pas encore validée.
+    """
     current = session["stories"][session["story_index"]]
     if current.get("estimate") is None:
         raise ValueError("La User Story actuelle doit être estimée avant de continuer.")

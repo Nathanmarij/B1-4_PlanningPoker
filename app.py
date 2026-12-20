@@ -1,4 +1,11 @@
-"""Interface Streamlit du Planning Poker B1-4."""
+"""!
+@file app.py
+@brief Interface web Streamlit de l'application Planning Poker B1-4.
+
+Ce module permet de créer une session, importer un backlog, voter, révéler
+les estimations, reprendre une sauvegarde et exporter les résultats.
+La logique métier est déléguée au package planning_poker.
+"""
 import json
 import sys
 from pathlib import Path

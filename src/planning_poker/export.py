@@ -1,9 +1,20 @@
-"""Export des estimations finales."""
+"""!
+@file export.py
+@brief Export des estimations finales d'une session au format JSON.
+"""
 import json
 from pathlib import Path
 
 
 def export_results(session, destination):
+    """!
+    Exporte les estimations et l’historique d’une session en JSON.
+    
+    @param session Dictionnaire représentant la session à exporter.
+    @param destination Chemin du fichier JSON de destination.
+    @return Chemin pathlib.Path du fichier créé.
+    @throws OSError Si le fichier ne peut pas être écrit.
+    """
     result = {
         "project": session["project"],
         "rule": session["rule"],

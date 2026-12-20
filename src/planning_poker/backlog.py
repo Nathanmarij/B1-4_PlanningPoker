@@ -1,10 +1,22 @@
-"""Chargement et validation des backlogs JSON."""
+"""!
+@file backlog.py
+@brief Chargement et validation des fichiers de backlog JSON.
 
+Ce module accepte un backlog fourni sous forme de dictionnaire, de flux
+texte ou de chemin de fichier, puis vérifie sa structure et ses User Stories.
+"""
 import json
 from pathlib import Path
 
 
 def validate_backlog(data):
+    """!
+    Vérifie et normalise la structure d’un backlog.
+    
+    @param data Dictionnaire issu du JSON, contenant une clé stories.
+    @return Dictionnaire normalisé avec le projet et ses User Stories.
+    @throws ValueError Si le backlog est vide, mal formé ou contient des identifiants en double.
+    """
     if not isinstance(data, dict) or not isinstance(data.get("stories"), list):
         raise ValueError("Le JSON doit contenir une liste 'stories'.")
     if not data["stories"]:
@@ -28,7 +40,14 @@ def validate_backlog(data):
 
 
 def load_backlog(source):
-    """Charge un backlog depuis un chemin, un flux texte ou un objet JSON."""
+    """!
+    Charge un backlog depuis différentes sources.
+    
+    @param source Dictionnaire, flux lisible ou chemin vers un fichier JSON.
+    @return Backlog validé et normalisé par validate_backlog.
+    @throws ValueError Si le contenu JSON ou la structure du backlog est invalide.
+    @throws OSError Si le fichier indiqué ne peut pas être ouvert.
+    """
     if isinstance(source, dict):
         return validate_backlog(source)
     if hasattr(source, "read"):

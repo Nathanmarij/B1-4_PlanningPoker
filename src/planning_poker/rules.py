@@ -1,14 +1,24 @@
-"""Règles de validation des estimations Planning Poker."""
+"""!
+@file rules.py
+@brief Application des règles de validation des votes Planning Poker.
 
+Deux règles sont disponibles : stricte (unanimité) et médiane (après un
+premier tour obligatoirement unanime). La carte café permet de demander une pause.
+"""
 from numbers import Real
 
 
 def evaluate_votes(votes, rule, round_number):
-    """Évalue une liste de votes.
-
-    Retourne ``("validated", valeur)``, ``("revote", None)`` ou
-    ``("coffee", None)`` lorsque tous les participants demandent une pause.
-    Les cartes café mélangées à des estimations numériques imposent un revote.
+    """!
+    Évalue les votes selon la règle de validation sélectionnée.
+    
+    @param votes Liste des estimations numériques ou de la valeur coffee.
+    @param rule Règle à appliquer : strict ou median.
+    @param round_number Numéro du tour de vote, à partir de 1.
+    @return Couple (statut, estimation) : validated, revote ou coffee.
+    @throws ValueError Si la règle, le numéro de tour ou un vote est invalide.
+    
+    La règle stricte exige l’unanimité à chaque tour. La règle médiane exige l’unanimité au premier tour, puis retient la médiane arrondie à l’entier supérieur lorsqu’un nombre pair de votes est fourni.
     """
     if rule not in {"strict", "median"}:
         raise ValueError(f"Règle inconnue : {rule}")
